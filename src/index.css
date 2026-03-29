@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: 10 10 20;
+    --accent: 139 92 246;
+    --accent-2: 79 172 254;
+    --glass-bg: rgba(255 255 255 / 0.06);
+    --glass-border: rgba(255 255 255 / 0.12);
+    --shadow-glow: 0 8px 40px rgba(139, 92, 246, 0.35);
+    --text-primary: #f1f5f9;
+    --text-muted: #94a3b8;
+    --nav-height: 60px;
+  }
+
+  .light {
+    --bg-primary: 248 250 252;
+    --accent: 109 40 217;
+    --accent-2: 14 165 233;
+    --glass-bg: rgba(255 255 255 / 0.55);
+    --glass-border: rgba(109, 40, 217, 0.18);
+    --shadow-glow: 0 8px 40px rgba(109, 40, 217, 0.22);
+    --text-primary: #0f172a;
+    --text-muted: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--bg-primary));
+    color: var(--text-primary);
+    font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+    min-height: 100vh;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+  }
+
+  #root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .active-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a78bfa, #60a5fa);
+    box-shadow: 0 0 10px rgba(167, 139, 250, 0.8), 0 0 20px rgba(96, 165, 250, 0.5);
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 8px rgba(167,139,250,0.8); }
+    50% { opacity: 0.7; transform: scale(1.4); box-shadow: 0 0 18px rgba(96,165,250,0.9); }
+  }
+
+  .nav-item-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    border-radius: 99px;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-item-underline:hover::after,
+  .nav-item-underline.active::after {
+    width: 100%;
+  }
+}
+
+/* Particle canvas */
+canvas#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a78bfa, #60a5fa);
+  border-radius: 99px;
+}
